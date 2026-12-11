@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11152d">
+<meta name="description" content="Brain Rush Challenge — 30 levels of quick-fire brain puzzles. Play free and beat your best score!">
+<title>Brain Rush Challenge</title>
+<style>
+:root{--bg:#10142b;--panel:#1b2142;--panel2:#252d55;--ink:#f7f8ff;--muted:#b7bfdc;--pink:#ff5fa2;--cyan:#58e1e8;--yellow:#ffd166;--green:#67e8a5;--danger:#ff667a}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 15% 0%,#29356b 0,transparent 35%),radial-gradient(circle at 95% 25%,#54294e 0,transparent 30%),var(--bg);display:flex;justify-content:center;padding:18px 12px 32px}
+button{font:inherit;cursor:pointer;border:0}.app{width:min(100%,680px)}.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 18px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.3px;font-size:clamp(19px,5vw,25px)}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),#9d70ff);font-size:23px;box-shadow:0 8px 25px #ff5fa244}.pill{background:#ffffff12;border:1px solid #ffffff1c;color:var(--muted);border-radius:99px;padding:8px 12px;font-size:12px}
+.panel{background:linear-gradient(160deg,#20274dF2,#171c38F5);border:1px solid #ffffff1b;border-radius:25px;padding:clamp(18px,5vw,30px);box-shadow:0 20px 60px #05081777;overflow:hidden}
+.hero{text-align:center;padding:12px 0 4px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,9vw,56px);line-height:1.02;margin:12px 0 10px;letter-spacing:-2px}.gradient{background:linear-gradient(90deg,var(--cyan),#b7a1ff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:var(--muted);line-height:1.55;max-width:470px;margin:0 auto 22px;font-size:14px}
+.primary{width:100%;padding:16px 20px;border-radius:15px;color:#11152d;font-weight:900;background:linear-gradient(100deg,var(--cyan),#9cf0c4);box-shadow:0 8px 25px #58e1e833;transition:transform .15s}.primary:active,.choice:active,.secondary:active{transform:scale(.98)}.secondary{padding:12px 15px;border-radius:13px;background:#ffffff12;border:1px solid #ffffff20;color:var(--ink);font-weight:750}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}.stat{background:#ffffff0c;border:1px solid #ffffff14;border-radius:15px;padding:12px 8px;text-align:center}.stat strong{display:block;font-size:22px}.stat span{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.rule{background:#ffffff0a;border-radius:13px;padding:12px 8px;text-align:center;color:var(--muted);font-size:11px}.rule b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.hidden{display:none!important}.game-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.level{font-weight:900}.timer{font-size:20px;font-weight:950;color:var(--yellow);font-variant-numeric:tabular-nums}.timer.urgent{color:var(--danger);animation:pulse .55s infinite alternate}@keyframes pulse{to{transform:scale(1.08)}}
+.progress{height:9px;border-radius:99px;background:#ffffff18;margin:14px 0 22px;overflow:hidden}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));border-radius:99px;transition:width .3s}
+.question-area{text-align:center;padding:10px 0 18px}.category{color:var(--pink);font-weight:900;letter-spacing:1.5px;text-transform:uppercase;font-size:11px}.question{font-size:clamp(25px,6vw,38px);font-weight:900;line-height:1.2;margin:14px 0 8px;min-height:80px;display:grid;place-items:center;overflow-wrap:anywhere}.hint{color:var(--muted);font-size:13px;min-height:20px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:11px}.choice{min-height:66px;border-radius:16px;background:linear-gradient(145deg,#303a6c,#252d55);border:1px solid #ffffff1c;color:var(--ink);font-size:clamp(17px,4vw,22px);font-weight:850;padding:12px;transition:transform .15s,border .15s,background .15s}.choice:focus-visible,.primary:focus-visible,.secondary:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}.choice.correct{background:#174f49;border-color:var(--green)}.choice.wrong{background:#632b43;border-color:var(--danger)}.feedback{text-align:center;min-height:27px;margin:14px 0 0;font-weight:800;color:var(--green)}
+.result{text-align:center}.result-icon{font-size:60px;margin:6px}.result h2{font-size:34px;margin:8px 0}.score-big{font-size:54px;font-weight:1000;color:var(--yellow);line-height:1.1}.result p{color:var(--muted);line-height:1.5}.leaderboard{margin-top:20px;text-align:left;background:#ffffff0a;border-radius:16px;padding:14px}.leaderboard h3{margin:0 0 10px;font-size:15px}.leader-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff12;color:var(--muted);font-size:13px}.leader-row:last-child{border:0}
+.share{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.share a{display:block;text-decoration:none;text-align:center;padding:12px 6px;border-radius:12px;background:#ffffff12;color:var(--ink);font-weight:800;font-size:13px}
+.note{font-size:11px;color:#98a2c7;line-height:1.5;text-align:center;margin:17px 4px 0}.ad-slot,.affiliate{margin-top:14px;padding:13px;border:1px dashed #ffffff30;border-radius:14px;color:#9ba6ca;text-align:center;font-size:12px}.affiliate{display:none}.affiliate.show{display:block}.affiliate a{color:var(--cyan)}
+@media(max-width:390px){body{padding:10px 8px 24px}.choices{gap:8px}.choice{min-height:60px}.rules{gap:5px}.rule{padding:10px 4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top"><div class="brand"><div class="logo">⚡</div><span>BRAIN RUSH</span></div><div class="pill">FREE • 30 LEVELS</div></header>
+
+  <section id="home" class="panel">
+    <div class="hero"><div class="eyebrow">Think fast. Level up.</div><h1>Brain <span class="gradient">Rush</span><br>Challenge</h1><p class="sub">30 quick-fire puzzles. One 30-second clock. How far can your brain go?</p></div>
+    <button class="primary" id="startBtn">PLAY NOW →</button>
+    <div class="actions"><button class="secondary" id="dailyBtn">☀ Daily Challenge</button><button class="secondary" id="soundBtn">🔊 Sound: ON</button></div>
+    <div class="stats"><div class="stat"><strong id="bestHome">0</strong><span>Personal best</span></div><div class="stat"><strong>30</strong><span>Levels</span></div><div class="stat"><strong>30s</strong><span>Per run</span></div></div>
+    <div class="rules"><div class="rule"><b>🧠</b>Think quickly</div><div class="rule"><b>⚡</b>Beat the clock</div><div class="rule"><b>🏆</b>Set a record</div></div>
+    <div class="ad-slot" id="adSlot">Optional ad placement • Add your approved ad-network code here when ready.</div>
+    <div class="affiliate" id="affiliateSlot">Recommended brain-training resource: <a href="#" rel="nofollow sponsored">Add your genuine affiliate link here</a>. Disclose affiliate relationships clearly.</div>
+    <p class="note">Your score is stored only on this device. No account or paid subscription required.</p>
+  </section>
+
+  <section id="game" class="panel hidden" aria-live="polite">
+    <div class="game-head"><div class="level" id="levelLabel">LEVEL 1 / 30</div><div class="timer" id="timer">00:30</div><div class="pill">⭐ <span id="score">0</span></div></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="question-area"><div class="category" id="category">QUICK MATH</div><div class="question" id="question">7 + 5 = ?</div><div class="hint" id="hint">Choose the correct answer</div></div>
+    <div class="choices" id="choices"></div><div class="feedback" id="feedback"></div>
+    <div class="actions"><button class="secondary" id="quitBtn">← Exit</button><button class="secondary" id="skipBtn">Skip −5 pts</button></div>
+  </section>
+
+  <section id="result" class="panel hidden">
+    <div class="result"><div class="result-icon" id="resultIcon">🏆</div><div class="eyebrow" id="resultEyebrow">CHALLENGE COMPLETE</div><h2 id="resultTitle">Amazing run!</h2><div class="score-big" id="finalScore">0</div><div class="pill">POINTS EARNED</div><p id="resultText">You completed the challenge.</p></div>
+    <div class="leaderboard"><h3>🏆 Your local top scores</h3><div id="leaderRows"></div></div>
+    <div class="actions"><button class="primary" id="againBtn">PLAY AGAIN ↻</button><button class="secondary" id="homeBtn">HOME</button></div>
+    <div class="share"><a id="waShare" target="_blank" rel="noopener">WhatsApp</a><a id="fbShare" target="_blank" rel="noopener">Facebook</a><a id="xShare" target="_blank" rel="noopener">X / Twitter</a></div>
+    <p class="note">Share your score and challenge a friend. Scores are not uploaded to a public server.</p>
+  </section>
+  <footer class="note">Brain Rush Challenge • A free browser game • Play fairly and have fun.</footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const home=$('home'),game=$('game'),result=$('result');
+let score=0,level=0,timeLeft=30,timerId=null,locked=false,soundOn=true,dailyMode=false,questions=[],current=null,startedAt=0;
+const BEST_KEY='brainRushBest_v1', SCORES_KEY='brainRushScores_v1', SOUND_KEY='brainRushSound_v1';
+const todayKey=new Date().toISOString().slice(0,10);
+soundOn=localStorage.getItem(SOUND_KEY)!=='off';
+function show(which){[home,game,result].forEach(s=>s.classList.add('hidden'));which.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function best(){return Number(localStorage.getItem(BEST_KEY)||0)}
+function updateHome(){ $('bestHome').textContent=best(); $('soundBtn').textContent=soundOn?'🔊 Sound: ON':'🔇 Sound: OFF';}
+function beep(freq=520,duration=.09,type='sine'){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration);o.onended=()=>c.close();}catch(e){}}
+function rand(n){return Math.floor(Math.random()*n)}
+function shuffle(a){return a.sort(()=>Math.random()-.5)}
+function makeQuestion(n,seeded=false){
+ const r=(max)=>seeded?((n*17+max*13+Math.floor(n/3))%(max+1)):rand(max+1);
+ const type=n<5?0:n<10?1:n<15?2:n<20?3:n<25?4:5;
+ let q,answer,cat,hint='Choose the correct answer';
+ if(type===0){let a=2+r(12+n),b=2+r(9+n);let op=n%2?'×':'+';answer=op==='×'?a*b:a+b;q=`${a} ${op} ${b} = ?`;cat='QUICK MATH';}
+ else if(type===1){let a=10+r(20+n),b=2+r(8);answer=a-b;q=`${a} − ${b} = ?`;cat='NUMBER SPRINT';}
+ else if(type===2){let start=2+r(8),step=2+r(5+n);let arr=[0,1,2,3].map(i=>start+i*step);answer=arr[3];q=`${arr[0]}, ${arr[1]}, ${arr[2]}, ?`;cat='NUMBER PATTERN';hint='Find the next number';}
+ else if(type===3){let a=3+r(10),b=2+r(8);answer=a*a+b;q=`(${a} × ${a}) + ${b} = ?`;cat='FOCUS TEST';}
+ else if(type===4){let a=2+r(9),b=2+r(9);answer=a+b*2;q=`Double ${b}, then add ${a}.`;cat='MEMORY & LOGIC';}
+ else {let a=4+r(12);answer=a*3;q=`A triangle has 3 equal sides. Each side is ${a} cm. Perimeter?`;cat='LOGIC ROUND';hint='Add all three sides';}
+ const spread=Math.max(3,Math.ceil(answer*.25));let opts=new Set([answer]);while(opts.size<4){let delta=1+r(spread*2);opts.add(Math.max(0,answer+(rand(2)?delta:-delta)));}return {q,answer,cat,hint,options:shuffle([...opts])};
+}
+function dailySeed(){let v=0;for(const ch of todayKey)v=(v*31+ch.charCodeAt(0))>>>0;return v;}
+function start(daily=false){dailyMode=daily;score=0;level=0;timeLeft=30;locked=false;questions=[];let seed=dailySeed();for(let i=0;i<30;i++){if(daily){const old=Math.random;let x=(seed+i*997)>>>0;Math.random=()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296};questions.push(makeQuestion(i,true));Math.random=old;}else questions.push(makeQuestion(i));} $('score').textContent='0';$('feedback').textContent='';show(game);startedAt=Date.now();renderQuestion();clearInterval(timerId);timerId=setInterval(tick,1000);$('timer').textContent='00:30';}
+function renderQuestion(){if(level>=30){finish(true);return;}locked=false;current=questions[level];$('levelLabel').textContent=`LEVEL ${level+1} / 30`;$('category').textContent=current.cat;$('question').textContent=current.q;$('hint').textContent=current.hint;$('progressBar').style.width=(level/30*100)+'%';$('feedback').textContent='';const holder=$('choices');holder.innerHTML='';current.options.forEach((v,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=v;b.setAttribute('aria-label','Answer '+v);b.addEventListener('click',()=>answer(v,b));holder.appendChild(b);});}
+function answer(value,btn){if(locked)return;locked=true;const ok=value===current.answer;document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(Number(b.textContent)===current.answer)b.classList.add('correct');});if(ok){score+=10+Math.floor((30-timeLeft)/10);$('feedback').textContent='✓ Correct! + points';$('feedback').style.color='var(--green)';beep(760,.12);}else{btn.classList.add('wrong');$('feedback').textContent='Not quite — correct answer: '+current.answer;$('feedback').style.color='var(--danger)';beep(180,.18,'triangle');} $('score').textContent=score;setTimeout(()=>{level++;if(level>=30)finish(true);else renderQuestion();},ok?450:850);}
+function tick(){timeLeft--;const t=$('timer');t.textContent='00:'+String(Math.max(0,timeLeft)).padStart(2,'0');t.classList.toggle('urgent',timeLeft<=8);if(timeLeft<=0){clearInterval(timerId);finish(false);}}
+function finish(completed){clearInterval(timerId);$('timer').classList.remove('urgent');const old=best();if(score>old)localStorage.setItem(BEST_KEY,String(score));let arr=[];try{arr=JSON.parse(localStorage.getItem(SCORES_KEY)||'[]')}catch(e){}arr.push({score,date:new Date().toLocaleDateString(),mode:dailyMode?'Daily':'Classic'});arr.sort((a,b)=>b.score-a.score);arr=arr.slice(0,5);localStorage.setItem(SCORES_KEY,JSON.stringify(arr));$('resultIcon').textContent=completed?'🏆':'⏱️';$('resultEyebrow').textContent=dailyMode?'DAILY CHALLENGE':(completed?'CHALLENGE COMPLETE':'TIME IS UP');$('resultTitle').textContent=completed?'Brilliant brainpower!':(level>0?'Great effort!':'Try again!');$('finalScore').textContent=score;$('resultText').textContent=completed?`You cleared all 30 levels in ${Math.round((Date.now()-startedAt)/1000)} seconds. ${score>old?'New personal best!':'Can you beat this score?'}`:`You reached level ${Math.min(level+1,30)}. Practice makes progress — take another run!`;const rows=$('leaderRows');rows.innerHTML='';arr.forEach((r,i)=>{const d=document.createElement('div');d.className='leader-row';const left=document.createElement('span');left.textContent=`${i+1}. ${r.mode} • ${r.date}`;const right=document.createElement('b');right.textContent=r.score+' pts';d.append(left,right);rows.appendChild(d);});const shareText=encodeURIComponent(`I scored ${score} points in Brain Rush Challenge! Can you beat me?`);const page=encodeURIComponent(location.href);$('waShare').href='https://wa.me/?text='+shareText+'%20'+page;$('fbShare').href='https://www.facebook.com/sharer/sharer.php?u='+page;$('xShare').href='https://twitter.com/intent/tweet?text='+shareText+'&url='+page;updateHome();show(result);beep(completed?880:250,.25);}
+$('startBtn').addEventListener('click',()=>start(false));$('dailyBtn').addEventListener('click',()=>start(true));$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;localStorage.setItem(SOUND_KEY,soundOn?'on':'off');updateHome();beep();});$('quitBtn').addEventListener('click',()=>{clearInterval(timerId);finish(false);});$('skipBtn').addEventListener('click',()=>{if(locked)return;score=Math.max(0,score-5);$('score').textContent=score;level++;beep(300,.08);renderQuestion();});$('againBtn').addEventListener('click',()=>start(dailyMode));$('homeBtn').addEventListener('click',()=>{updateHome();show(home);});updateHome();
+})();
+</script>
+</body>
+</html>
